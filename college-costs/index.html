@@ -100,6 +100,13 @@
     .method{border-top:1px solid var(--line);display:grid;grid-template-columns:.7fr 1.3fr;gap:var(--space-12);padding-block:var(--space-12)}
     .method h2{font-size:var(--text-xl)}.method p{margin-top:var(--space-4);color:var(--muted);font-size:var(--text-sm)}
     .method details{padding-inline:0}
+    .worked-example{padding:var(--space-6) var(--space-8);margin-block:var(--space-6);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;background:var(--paper)}
+    .worked-example h2{font-size:var(--text-xl);margin-bottom:var(--space-3)}
+    .worked-example p{color:var(--muted);font-size:var(--text-sm)}
+    .worked-example dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-4);max-width:42rem;margin-block:var(--space-5);font-size:var(--text-sm)}
+    .worked-example dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--teal)}
+    .worked-example .example-result{border-top:1px solid var(--line);padding-top:var(--space-2);font-weight:700}
+    .cost-group .cost-year{margin:-.3rem 0 var(--space-3);font-size:var(--text-xs);color:var(--muted)}
     .takehome{background:var(--soft);border-radius:12px;padding:var(--space-10);display:grid;grid-template-columns:1.1fr 1fr;gap:var(--space-12);margin-block:var(--space-6) var(--space-16)}
     .takehome h2{font-size:var(--text-xl);max-width:18ch;margin-block:var(--space-3) var(--space-4)}
     .takehome p{font-size:var(--text-sm);color:var(--muted);max-width:55ch}
@@ -125,6 +132,7 @@
       .category{display:none}.school-body{grid-template-columns:1fr;gap:var(--space-5);padding:var(--space-5)}
       .school-foot{padding:var(--space-5);gap:var(--space-3)}details{padding-inline:var(--space-5)}
       .cost-row .amount{font-size:var(--text-base)}.cost-row{gap:var(--space-3)}
+      .worked-example{padding:var(--space-5)}
       .method,.takehome{grid-template-columns:1fr;gap:var(--space-6)}.takehome{padding:var(--space-6);margin-bottom:var(--space-10)}
       .footer-row{flex-direction:column;gap:var(--space-4)}
     }
@@ -154,12 +162,12 @@
       <div class="read-step"><span class="n">01</span><div><strong data-i18n="step1Title">All figures are before aid.</strong><p data-i18n="step1">Grants and scholarships can change the amount your family pays.</p></div></div>
       <div class="read-step"><span class="n">02</span><div><strong data-i18n="step2Title">Tuition is not the whole budget.</strong><p data-i18n="step2">Include housing, food, books, transportation and other expenses.</p></div></div>
       <div class="read-step"><span class="n">03</span><div><strong data-i18n="step3Title">Check your individual situation.</strong><p data-i18n="step3">Your program, tuition classification and living plan matter.</p></div></div>
-      <p class="review-date" data-i18n="reviewDate">Reviewed October 1, 2026 · Most dated estimates: 2026–27</p>
+      <p class="review-date" data-i18n="reviewDate">Estimates by school year · Check the year on each card</p>
     </aside>
   </section>
   <aside class="wrap stateline"><b data-i18n="importantLabel">Before you compare</b><p data-i18n="important">These are annual planning figures, not personalized bills. Missing figures are not zero. Living-with-family budgets include allowances, not just extra cash costs.</p></aside>
   <section class="wrap explore" id="schools" aria-labelledby="schools-title">
-    <div class="section-head"><div><p class="eyebrow" data-i18n="schoolEyebrow">Your options, with the sources attached</p><h2 id="schools-title" data-i18n="schoolsTitle">Start where you are.</h2><p data-i18n="schoolsIntro">Select a group, find your school, and open the college’s own cost page. Each card explains what the numbers include.</p></div></div>
+    <div class="section-head"><div><p class="eyebrow" data-i18n="schoolEyebrow">Your options, with the sources attached</p><h2 id="schools-title" data-i18n="schoolsTitle">Start where you are.</h2><p data-i18n="schoolsIntro">Browse by location or search all schools by name. Open the college’s cost page to check what the estimate includes.</p></div></div>
     <div class="controls">
       <div class="filters" role="group" aria-label="School location filter"><button class="filter" data-filter="local" aria-pressed="true" data-i18n="localTab">Local & nearby</button><button class="filter" data-filter="away" aria-pressed="false" data-i18n="awayTab">Moving away</button><button class="filter" data-filter="all" aria-pressed="false" data-i18n="allTab">All schools</button></div>
       <div class="search-wrap"><label class="sr-only" for="search" data-i18n="searchLabel">Search schools</label><input id="search" type="search" placeholder="Search by school name…" autocomplete="off" data-i18n-placeholder="searchPlaceholder"></div>
@@ -177,6 +185,18 @@
       <details><summary data-i18n="method4Title">Why we do not rank all schools by sticker price.</summary><p class="detail-text" data-i18n="method4">The figures differ in course load, housing assumptions and completeness. UH’s admissions flyer is a partial subtotal; A&M and San Jac publish general estimates without the housing split used here. Compare actual offers after confirmed grants and scholarships, not loans.</p></details>
     </div>
   </section>
+  <section class="wrap worked-example" aria-labelledby="worked-example-title">
+    <h2 id="worked-example-title" data-i18n="exampleTitle">What would we still need to pay?</h2>
+    <p data-i18n="exampleIntro">Example with fictional numbers for one school year. Use estimates and awards for the same year.</p>
+    <dl>
+      <dt data-i18n="exampleCost">Estimated full-year cost</dt><dd>$30,000</dd>
+      <dt data-i18n="exampleGift">Subtract confirmed grants and scholarships</dt><dd>−$12,000</dd>
+      <dt data-i18n="exampleNet">Cost after grants and scholarships</dt><dd>$18,000</dd>
+      <dt data-i18n="exampleFamily">Subtract what the student and family can contribute</dt><dd>−$3,000</dd>
+      <dt class="example-result" data-i18n="exampleGap">Amount still to cover</dt><dd class="example-result">$15,000</dd>
+    </dl>
+    <p data-i18n="exampleNext">Write down the annual amount still to cover. Ask the college what will be due on the first bill and when. Bring the offer to your advisor if the tuition rate, housing estimate, or scholarship amount is unclear.</p>
+  </section>
   <section class="wrap takehome" aria-labelledby="takehome-title">
     <div><p class="eyebrow" data-i18n="takehomeEyebrow">Bring the comparison to your family</p><h2 id="takehome-title" data-i18n="takehomeTitle">Your actual offer.<br>Your actual plan.</h2><p data-i18n="takehomeText">Use the detailed guide and editable worksheet to compare three options. The worksheet separates confirmed grants and scholarships from borrowing.</p><div class="source-links"><a class="button" href="./downloads/AP_College_Cost_Comparison.xlsx" target="_blank" rel="noopener noreferrer"><span data-i18n="worksheet">Open Excel worksheet</span> ↗</a><a class="button secondary" href="./downloads/AP_College_Cost_Comparison.md" target="_blank" rel="noopener noreferrer"><span data-i18n="fullGuide">Open full source guide</span> ↗</a></div><p class="review-date" data-i18n="downloadNote">Downloads are currently in English. No family information is collected by this page.</p></div>
     <ul class="questions">
@@ -188,7 +208,7 @@
 </main>
 <footer><div class="wrap footer-row"><div><strong>Anchored Pathways</strong><p data-i18n="footerTag">Helping families compare options and plan their next step.</p><a href="../" data-i18n="resourceHome">Back to AP Resource Pages</a></div><p data-i18n="disclaimer">Educational guidance, not an admission, tuition-rate or funding guarantee. Colleges make eligibility and award decisions. Keep personal financial and immigration documents private.</p></div></footer>
 <script>
-// Cost snapshot reviewed October 1, 2026. Update school data and review dates together.
+// Check the official source and update the years alongside any changed amounts.
 // This page makes no API calls and stores no personal information.
 const dictionary = {
  en:{
@@ -199,9 +219,13 @@ const dictionary = {
  step1Title:"All figures are before aid.",step1:"Grants and scholarships can change the amount your family pays.",
  step2Title:"Tuition is not the whole budget.",step2:"Include housing, food, books, transportation and other expenses.",
  step3Title:"Check your individual situation.",step3:"Your program, tuition classification and living plan matter.",
- reviewDate:"Reviewed October 1, 2026 · Most dated estimates: 2026–27",
+ exampleTitle:"What would we still need to pay?",exampleIntro:"Example with fictional numbers for one school year. Use estimates and awards for the same year.",
+ exampleCost:"Estimated full-year cost",exampleGift:"Subtract confirmed grants and scholarships",exampleNet:"Cost after grants and scholarships",exampleFamily:"Subtract what the student and family can contribute",exampleGap:"Amount still to cover",
+ exampleNext:"Write down the annual amount still to cover. Ask the college what will be due on the first bill and when. Bring the offer to your advisor if the tuition rate, housing estimate, or scholarship amount is unclear.",
+ yearUnspecified:"Year not specified by the school",budgetUnavailable:"Housing budgets not verified",
+ reviewDate:"Estimates by school year · Check the year on each card",
  importantLabel:"Before you compare",important:"These are annual planning figures, not personalized bills. Missing figures are not zero. Living-with-family budgets include allowances, not just extra cash costs.",
- schoolEyebrow:"Your options, with the sources attached",schoolsTitle:"Start where you are.",schoolsIntro:"Select a group, find your school, and open the college’s own cost page. Each card explains what the numbers include.",
+ schoolEyebrow:"Your options, with the sources attached",schoolsTitle:"Start where you are.",schoolsIntro:"Browse by location or search all schools by name. Open the college’s cost page to check what the estimate includes.",
  localTab:"Local & nearby",awayTab:"Moving away",allTab:"All schools",searchLabel:"Search schools",searchPlaceholder:"Search by school name…",
  emptyTitle:"No matching schools.",emptyText:"Try a shorter name or view all schools.",reset:"Clear search & view all",
  contextEyebrow:"A fairer comparison",methodTitle:"The small details\nmake a difference.",methodIntro:"Read these notes before deciding one school is cheaper than another.",
@@ -223,9 +247,13 @@ const dictionary = {
  step1Title:"Los montos son antes de apoyos.",step1:"Las becas y los apoyos económicos pueden cambiar lo que paga tu familia.",
  step2Title:"La matrícula no es todo el costo.",step2:"Incluye vivienda, comida, libros, transporte y otros gastos.",
  step3Title:"Revisa tu situación particular.",step3:"Importan tu programa, clasificación de matrícula y plan de vivienda.",
- reviewDate:"Revisado el 1 de octubre de 2026 · La mayoría de las estimaciones: 2026–27",
+ exampleTitle:"¿Cuánto nos faltaría por cubrir?",exampleIntro:"Ejemplo con cifras ficticias para un año académico. Usa estimados y becas del mismo año.",
+ exampleCost:"Costo estimado del año completo",exampleGift:"Resta las becas y subvenciones confirmadas",exampleNet:"Costo después de becas y subvenciones",exampleFamily:"Resta lo que el estudiante y su familia pueden aportar",exampleGap:"Monto que falta por cubrir",
+ exampleNext:"Anota cuánto falta por cubrir para todo el año. Pregunta a la institución cuánto tendrás que pagar en el primer cobro y en qué fecha. Si tienes dudas sobre la tarifa de matrícula, el estimado de vivienda o el monto de una beca, revisa la oferta con tu asesor.",
+ yearUnspecified:"La institución no indica el año",budgetUnavailable:"Presupuestos por tipo de vivienda sin verificar",
+ reviewDate:"Estimados por año académico. Revisa el año en cada ficha.",
  importantLabel:"Antes de comparar",important:"Son presupuestos anuales de referencia, no facturas personalizadas. Un dato faltante no significa cero. Los presupuestos con familia incluyen asignaciones estimadas, no solo gastos adicionales.",
- schoolEyebrow:"Tus opciones y sus fuentes oficiales",schoolsTitle:"Empieza donde estás.",schoolsIntro:"Selecciona un grupo, busca tu institución y abre su página oficial de costos. Cada ficha explica qué incluyen los montos.",
+ schoolEyebrow:"Tus opciones y sus fuentes oficiales",schoolsTitle:"Empieza donde estás.",schoolsIntro:"Explora por ubicación o busca por nombre en todas las instituciones. Abre la página oficial de costos para ver qué incluye el estimado.",
  localTab:"Cercanas",awayTab:"Fuera de tu comunidad",allTab:"Todas",searchLabel:"Buscar instituciones",searchPlaceholder:"Busca por nombre…",
  emptyTitle:"No hay coincidencias.",emptyText:"Prueba con un nombre más corto o consulta todas las instituciones.",reset:"Borrar búsqueda y ver todas",
  contextEyebrow:"Una comparación más justa",methodTitle:"Los detalles\nsí importan.",methodIntro:"Revisa estas notas antes de decidir que una institución cuesta menos.",
@@ -248,17 +276,19 @@ const source = {
  rice:"https://financialaid.rice.edu/cost-attendance",
  tamu:"https://catalog.tamu.edu/undergraduate/tuition-fees-financial-information/",
  ut:"https://onestop.utexas.edu/managing-costs/cost-tuition-rates/cost-of-attendance/",
+ txst:"https://onestop.txst.edu/cost-payments/cost-attendance/undergraduate-coa.html",
  sfa:"https://www.sfasu.edu/finaid/coa"
 };
 // Row format: [English label, Spanish label, source-stated or AP-calculated amount].
 const schools = [
  {id:"san-jac",name:"San Jacinto College",aliases:"san jac sjcd",group:"local",src:source.sj,aid:"https://www.sanjac.edu/admissions/paying-for-college/grants-scholarships/scholarships/",
- meta:["Community college · 30 credits annually · year not specified on cost page","Community college · 30 créditos al año · página sin año especificado"],
+ meta:["Community college · 30 credits annually · year not specified on cost page","Colegio comunitario · 30 créditos al año · la página no indica el año"],
  tuition:[["In-district Texas resident","Residente de Texas dentro del distrito","$2,490"],["Out-of-district Texas resident","Residente de Texas fuera del distrito","$4,320"],["Non-Texas / international","No residente de Texas / internacional","$6,690"]],
- budget:[["With parents / family","Con padres / familia",null],["Living away","Fuera del hogar familiar",null]],
- note:["No verified housing-specific breakdown. Ask the college which tuition classification applies to you.","No se verificó un desglose por vivienda. Pregunta qué clasificación de matrícula te corresponde."],
- detail:["The cost page’s general annual budgets are $31,306 in district, $33,136 out of district and $35,506 non-Texas/international, with $22,916 for housing/food. They are not assigned a parent, campus or apartment category. Books/materials are separate from tuition. Foundation and Promise awards have distinct eligibility and coverage; confirm the current cohort and rules.",
- "Los presupuestos generales anuales son $31,306 dentro del distrito, $33,136 fuera y $35,506 para no residentes/internacionales, con $22,916 para vivienda/comida. No indican una categoría de vivienda con padres, campus o apartamento. Libros y materiales son aparte de matrícula. Las becas de la Fundación y Promise tienen requisitos distintos; confirma el ciclo y las reglas."]
+ budgetBadge:["Housing arrangement unspecified","Tipo de vivienda sin especificar"],
+ budget:[["In district","Dentro del distrito","$31,306"],["Out of district","Fuera del distrito","$33,136"],["Non-Texas / international","No residente de Texas / internacional","$35,506"]],
+ note:["The general budget includes tuition and allowances for housing, food, books and materials, transportation, and personal expenses. Ask San Jac which tuition rate applies to you.","El presupuesto general incluye matrícula y estimados de vivienda, comida, libros y materiales, transporte y gastos personales. Pregunta a San Jac qué tarifa de matrícula te corresponde."],
+ detail:["The general budget includes $22,916 for housing and food. Ask for an estimate using your actual housing plan. Foundation and Promise awards have different requirements and cover different expenses. Check which entering class is eligible.",
+ "El presupuesto general incluye $22,916 para vivienda y comida. Pide un estimado para el lugar donde piensas vivir. Las becas de la Fundación y Promise tienen requisitos distintos y cubren diferentes gastos. Confirma qué generación puede solicitarlas."]
  },
  {id:"lee",name:"Lee College",aliases:"baytown",group:"local",src:source.lee,aid:"https://www.lee.edu/financialaid/types-of-aid/scholarships/",
  meta:["Community college · Fall 2026 + spring 2027 · 15 credits each term","Community college · Otoño 2026 + primavera 2027 · 15 créditos por semestre"],
@@ -329,20 +359,46 @@ const schools = [
  detail:["Tuition is the provider’s label; fees are not separately specified. The on/off-campus range is combined, not separate campus and apartment quotes. Texas Advance Commitment has Texas tuition-residency, need and FAFSA/TASFA requirements. Compare remaining costs after confirmed gift aid.",
  "La fuente llama al primer monto matrícula; no detalla cuotas por separado. El rango en/fuera del campus es combinado, no cotizaciones distintas. Texas Advance Commitment exige residencia para matrícula, necesidad y FAFSA/TASFA. Compara lo pendiente después de apoyos confirmados."]
  },
+ {id:"txst",name:"Texas State University",aliases:"txst texas state san marcos bobcats",group:"away",src:source.txst,aid:"https://onestop.txst.edu/financial-aid/scholarships.html",
+ meta:["Public university · 2027–28 · 15 credits each fall and spring term","Universidad pública · 2027–28 · 15 créditos por semestre de otoño y primavera"],
+ tuition:[["Texas resident","Residente de Texas","$12,280"],["Nonresident","No residente","$25,120"]],
+ budget:[["Resident · with parent","Residente · con sus padres","$23,160"],["Nonresident · with parent","No residente · con sus padres","$36,000"],["Resident · on campus","Residente · en el campus","$31,390"],["Nonresident · on campus","No residente · en el campus","$44,230"],["Resident · off campus","Residente · fuera del campus","$32,190"],["Nonresident · off campus","No residente · fuera del campus","$45,030"]],
+ note:["Use the budget for your tuition classification and where you plan to live. Ask the university to confirm which tuition rate applies after any approved waiver.","Usa el presupuesto que corresponda a tu tarifa de matrícula y al lugar donde piensas vivir. Pide a la universidad que confirme qué tarifa te corresponde si te aprueba una exención."],
+ detail:["These budgets cover fall and spring together. Check the scholarship page for admission awards and scholarships that require a separate application.","Estos presupuestos abarcan los semestres de otoño y primavera. Consulta la página de becas para conocer las que se otorgan al ingresar y las que requieren otra solicitud."]
+ },
  {id:"sfa",name:"Stephen F. Austin State University",aliases:"sfa nacogdoches lumberjack",group:"away",src:source.sfa,aid:"https://www.sfasu.edu/purplepromise",
  meta:["Public university · 2026–27 · 12 credits per term","Universidad pública · 2026–27 · 12 créditos por semestre"],
  tuition:[["Texas resident","Residente de Texas","$12,938"]],
  budget:[["Resident · on campus","Residente · en campus","$30,576"],["Resident · off campus","Residente · fuera del campus","$30,876"],["Resident · with parents","Residente · con padres","$24,128"],["Nonresident · on campus","No residente · en campus","$43,412"],["Nonresident · off campus","No residente · fuera del campus","$43,712"]],
  note:["A parent budget requires family housing near Nacogdoches. Compare full costs and aid, not tuition alone.","El presupuesto con padres requiere vivienda familiar cerca de Nacogdoches. Compara gastos y apoyos completos, no solo matrícula."],
- detail:["SFA has the lowest published overall moving-away budget among these three before aid, but UT tuition can be lower for some programs. Course loads and budget detail differ, especially A&M’s unsplit estimate. Purple Promise has residency/income/enrollment and funding limits; its reviewed page requires FAFSA and does not state a TASFA route. Ask about other scholarships separately.",
- "SFA tiene el menor presupuesto general publicado de estas tres opciones antes de apoyos, pero la matrícula de UT puede ser menor en algunos programas. La carga y el detalle difieren, especialmente la estimación sin desglose de A&M. Purple Promise tiene requisitos y fondos limitados; la página revisada exige FAFSA y no indica ruta TASFA. Pregunta por otras becas por separado."]
+ detail:["Ask SFA for the estimate for your entry year and planned credit load. Purple Promise has residency/income/enrollment and funding limits; its reviewed page requires FAFSA and does not state a TASFA route. Ask about other scholarships separately.",
+ "Pide a SFA un estimado para tu año de ingreso y la cantidad de créditos que piensas cursar. Purple Promise tiene requisitos y fondos limitados; la página revisada exige FAFSA y no indica ruta TASFA. Pregunta por otras becas por separado."]
  }
 ];
+// Each pair gives the source year for tuition and the total budget, respectively.
+const schoolYears = {
+  "san-jac": [null, null],
+  lee: ["2026–27", "unavailable"],
+  galveston: ["mixed", "2026–27"],
+  uh: ["2026–27", "2026–27"],
+  uhcl: ["2026–27", "2026–27"],
+  "st-thomas": ["2026–27", "2026–27"],
+  rice: ["2026–27", "2026–27"],
+  tamu: [null, null],
+  ut: ["2026–27", "2026–27"],
+  txst: ["2027–28", "2027–28"],
+  sfa: ["2026–27", "2026–27"]
+};
 let lang="en",filter="local";
 const tr=key=>dictionary[lang][key];
 const pick=arr=>arr[lang==="en"?0:1];
 const safe=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function rowMarkup(rows){return rows.map(row=>`<div class="cost-row"><span>${safe(row[lang==="en"?0:1])}</span><span class="amount ${row[2]===null?"unknown":""}">${safe(row[2]===null?tr("notVerified"):row[2])}</span></div>`).join("");}
+function costYear(year){
+  if(year === "mixed") return lang === "en" ? "In district: 2026–27. Other rates: year unspecified." : "Dentro del distrito: 2026–27. Otras tarifas: año sin especificar.";
+  if(year === "unavailable") return tr("budgetUnavailable");
+  return year ?? tr("yearUnspecified");
+}
 function render(){
   const query=document.querySelector("#search").value.trim().toLocaleLowerCase();
   const visible=schools.filter(s=>(filter==="all"||s.group===filter)&&`${s.name} ${s.aliases}`.toLocaleLowerCase().includes(query));
@@ -353,8 +409,8 @@ function render(){
     return `<article class="school" id="${s.id}" aria-labelledby="${s.id}-title">
       <div class="school-title"><span class="number">${number}</span><div class="name-wrap"><h3 id="${s.id}-title">${safe(s.name)}</h3><p class="school-meta">${safe(pick(s.meta))}</p></div><span class="category">${tr(s.group==="local"?"localCategory":"awayCategory")}</span></div>
       <div class="school-body">
-        <div class="cost-group"><h4>${safe(s.tuitionTitle?pick(s.tuitionTitle):tr("tuition"))}</h4>${rowMarkup(s.tuition)}<p class="micro"><a href="${s.src}" target="_blank" rel="noopener noreferrer">${tr("official")} ↗</a></p></div>
-        <div class="cost-group"><h4>${tr("budget")}</h4>${s.budgetBadge?`<span class="budget-label">${safe(pick(s.budgetBadge))}</span>`:""}${rowMarkup(s.budget)}<p class="micro">${tr("sourceNote")}</p></div>
+        <div class="cost-group"><h4>${safe(s.tuitionTitle?pick(s.tuitionTitle):tr("tuition"))}</h4><p class="cost-year">${safe(costYear(schoolYears[s.id][0]))}</p>${rowMarkup(s.tuition)}<p class="micro"><a href="${s.src}" target="_blank" rel="noopener noreferrer">${tr("official")} ↗</a></p></div>
+        <div class="cost-group"><h4>${tr("budget")}</h4><p class="cost-year">${safe(costYear(schoolYears[s.id][1]))}</p>${s.budgetBadge?`<span class="budget-label">${safe(pick(s.budgetBadge))}</span>`:""}${rowMarkup(s.budget)}<p class="micro">${tr("sourceNote")}</p></div>
       </div>
       <div class="school-foot"><p>${safe(pick(s.note))}</p><a class="source-link" href="${s.aid}" target="_blank" rel="noopener noreferrer">${tr("scholarships")} ↗</a></div>
       <details><summary>${tr("details")}</summary><div class="detail-text">${safe(pick(s.detail))}<br><a href="${s.src}" target="_blank" rel="noopener noreferrer">${tr("official")} ↗</a></div></details>
@@ -377,7 +433,10 @@ function translate(){
 document.querySelector("#language").addEventListener("click",()=>{lang=lang==="en"?"es":"en";translate()});
 function setFilter(value){filter=value;document.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===value)));render()}
 document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>setFilter(button.dataset.filter)));
-document.querySelector("#search").addEventListener("input",render);
+document.querySelector("#search").addEventListener("input",event=>{
+  if(event.target.value.trim() && filter !== "all") setFilter("all");
+  else render();
+});
 document.querySelector("#reset").addEventListener("click",()=>{document.querySelector("#search").value="";setFilter("all");document.querySelector("#search").focus()});
 const dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
 document.documentElement.dataset.theme=dark?"dark":"light";
